@@ -1,0 +1,852 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>A股短线标的筛选 — 2026-12-30</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans CJK SC','WenQuanYi Micro Hei',sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.65;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+/* scrollbar */
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:#0f172a}::-webkit-scrollbar-thumb{background:#334155;border-radius:3px}::-webkit-scrollbar-thumb:hover{background:#475569}
+/* header */
+.header{background:linear-gradient(135deg,#1e3a5f 0%,#0f2744 50%,#0c1f36 100%);padding:2.5rem 2rem;text-align:center;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(56,189,248,0.08) 0%,transparent 70%);pointer-events:none}
+.header h1{font-size:clamp(1.3rem,2.5vw,1.9rem);color:#f0f9ff;font-weight:800;letter-spacing:.04em;position:relative;z-index:1}
+.header .sub{color:#94a3b8;font-size:.85rem;margin-top:.4rem;position:relative;z-index:1}
+/* container */
+.container{max-width:1280px;margin:0 auto;padding:1.2rem 1rem}
+/* meta cards */
+.meta-row{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin:1.2rem 0}
+.meta-card{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:.7rem 1.4rem;text-align:center;min-width:105px;box-shadow:0 2px 8px rgba(0,0,0,.2);transition:border-color .2s,transform .15s}
+.meta-card:hover{border-color:#475569;transform:translateY(-1px)}
+.meta-card .label{font-size:.7rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em}.meta-card .value{font-size:1.15rem;font-weight:700;color:#38bdf8}
+/* index cards */
+.index-row{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center;margin:1.2rem 0}
+.index-card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:1.1rem 1.4rem;text-align:center;min-width:145px;flex:1;box-shadow:0 2px 10px rgba(0,0,0,.25);transition:border-color .2s,transform .15s}
+.index-card:hover{border-color:#475569;transform:translateY(-1px)}
+.index-card .idx-name{font-size:.85rem;color:#cbd5e1;font-weight:500}.index-card .idx-price{font-size:1.6rem;font-weight:800;color:#f8fafc;letter-spacing:.02em}
+.index-card .idx-chg{font-size:.9rem;font-weight:700}
+.index-card .idx-amt{font-size:1.1rem;display:block;font-weight:600} .index-card .idx-pct{font-size:.75rem;color:#94a3b8;font-weight:400}
+.up{color:#ef4444}.down{color:#22c55e}
+/* sections */
+section{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:1.6rem;margin:1.3rem 0;box-shadow:0 3px 12px rgba(0,0,0,.2)}
+section h2{font-size:1.15rem;color:#38bdf8;margin-bottom:1.1rem;border-bottom:2px solid #334155;padding-bottom:.6rem;font-weight:700;letter-spacing:.03em}
+/* funnel */
+.funnel{display:flex;flex-direction:column;align-items:center;gap:.35rem}
+.funnel-step{background:linear-gradient(90deg,#6366f1,#8b5cf6);color:#fff;text-align:center;padding:.5rem 1.2rem;border-radius:6px;font-size:.8rem;font-weight:600;min-width:260px;box-shadow:0 1px 4px rgba(99,102,241,.3)}
+.funnel-last{background:linear-gradient(90deg,#3b82f6,#06b6d4);border:2px solid #38bdf8;font-weight:700;box-shadow:0 2px 8px rgba(56,189,248,.35)}
+/* seg bar */
+.seg-bar{display:flex;height:36px;border-radius:8px;overflow:hidden;margin:.6rem 0;box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+.seg{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.78rem;transition:filter .2s}
+.seg:hover{filter:brightness(1.2)}
+.legend{display:flex;flex-wrap:wrap;gap:1.1rem;margin:.6rem 0;font-size:.78rem}
+.legend-item{display:flex;align-items:center;gap:.35rem}
+.legend-dot{width:12px;height:12px;border-radius:3px;display:inline-block;box-shadow:0 0 4px currentColor}
+/* bar charts */
+.bar-row{display:flex;align-items:center;margin:.45rem 0;gap:.6rem}
+.bar-label{width:210px;font-size:.78rem;color:#cbd5e1;text-align:right;flex-shrink:0}
+.bar-track{flex:1;background:#334155;border-radius:5px;height:26px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.3)}
+.bar-fill{height:100%;border-radius:5px;display:flex;align-items:center;justify-content:flex-end;padding:0 .6rem;color:#fff;font-size:.75rem;font-weight:700;min-width:32px;transition:width .3s}
+/* chart grid */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:.78rem}
+th{background:#334155;padding:.55rem .55rem;text-align:left;color:#38bdf8;position:sticky;top:0;white-space:nowrap;font-weight:700;font-size:.75rem;letter-spacing:.03em;z-index:1}
+td{padding:.45rem .55rem;border-bottom:1px solid #1e293b;white-space:nowrap}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:#2d3b4f!important}
+tbody tr:nth-child(even){background:rgba(255,255,255,.01)}
+/* badges */
+.badge{padding:2px 9px;border-radius:4px;font-size:.68rem;font-weight:700;letter-spacing:.03em}
+.strat_a{background:#14532d;color:#22c55e}.strat_b{background:#1e3a5f;color:#3b82f6}.strat_c{background:#3b1f6e;color:#8b5cf6}
+.strat_d{background:#5c3d0e;color:#f59e0b}.strat_e{background:#5c1648;color:#ec4899}.strat_f{background:#0f4c5c;color:#06b6d4}.strat_g{background:#0e4c3d;color:#10b981}.strat_h{background:#4c1d0e;color:#f97316}.strat_i{background:#0e3d3d;color:#14b8a6}.strat_j{background:#5c1515;color:#ef4444}.strat_k{background:#3b1f3b;color:#a855f7}.strat_l{background:#4c3d0e;color:#eab308}.strat_m{background:#4c1d3b;color:#f472b6}.strat_n{background:#1e3d0e;color:#84cc16}.strat_o{background:#0e2e4c;color:#38bdf8}.strat_p{background:#4c2e0e;color:#fb923c}.strat_q{background:#0e3e4c;color:#22d3ee}.strat_r{background:#4c1515;color:#dc2626}.strat_s{background:#4c2e0e;color:#f97316}.strat_t{background:#334155;color:#94a3b8}.strat_u{background:#5c1010;color:#ff3b3b}.strat_v{background:#2e3a0e;color:#a3e635}.strat_w{background:#0e4c0e;color:#4ade80}.strat_x{background:#1e3a5f;color:#60a5fa}
+tr.strat_a{background:rgba(34,197,94,0.05)}tr.strat_b{background:rgba(59,130,246,0.05)}tr.strat_c{background:rgba(139,92,246,0.05)}
+tr.strat_d{background:rgba(245,158,11,0.05)}tr.strat_e{background:rgba(236,72,153,0.05)}tr.strat_f{background:rgba(6,182,212,0.05)}tr.strat_g{background:rgba(16,185,129,0.05)}tr.strat_h{background:rgba(249,115,22,0.05)}tr.strat_i{background:rgba(20,184,166,0.05)}tr.strat_j{background:rgba(239,68,68,0.05)}tr.strat_k{background:rgba(168,85,247,0.05)}tr.strat_l{background:rgba(234,179,8,0.05)}tr.strat_m{background:rgba(244,114,182,0.05)}tr.strat_n{background:rgba(132,204,22,0.05)}tr.strat_o{background:rgba(56,189,248,0.05)}tr.strat_p{background:rgba(251,146,60,0.05)}tr.strat_q{background:rgba(34,211,238,0.05)}tr.strat_r{background:rgba(220,38,38,0.05)}tr.strat_s{background:rgba(249,115,22,0.05)}tr.strat_t{background:rgba(148,163,184,0.06)}tr.strat_u{background:rgba(255,59,59,0.05)}tr.strat_v{background:rgba(163,230,53,0.05)}tr.strat_w{background:rgba(74,222,128,0.05)}tr.strat_x{background:rgba(96,165,250,0.05)}
+/* conf / entry */
+.conf{font-weight:700}.conf.high{color:#22c55e}.conf.mid{color:#f59e0b}.conf.low{color:#ef4444}
+.entry{color:#38bdf8;font-weight:700}
+.buy-col{text-align:center;color:#22c55e;font-weight:700;font-size:1rem}
+/* tier badges */
+.tier{font-weight:700;text-align:center;font-size:.72rem}.tier1{color:#22c55e;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);border-radius:12px;padding:2px 10px;display:inline-block}.tier2{color:#f59e0b;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);border-radius:12px;padding:2px 10px;display:inline-block}.tier3{color:#ef4444;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);border-radius:12px;padding:2px 10px;display:inline-block}.tier_na{color:#64748b}
+/* alerts */
+.alert-item{display:flex;gap:.8rem;padding:.5rem 0;border-bottom:1px solid #1e293b;font-size:.78rem}
+.alert-item:last-child{border-bottom:none}
+.alert-level{padding:2px 12px;border-radius:4px;font-weight:700;font-size:.7rem;white-space:nowrap;letter-spacing:.03em}
+.alert-level.warning{background:#5c3d0e;color:#f59e0b}.alert-level.info{background:#1e3a5f;color:#3b82f6}
+/* footer */
+.footer{text-align:center;padding:2.5rem 2rem 2rem;color:#64748b;font-size:.78rem}
+.footer .disclaimer{color:#ef4444;font-weight:700;margin-top:.6rem;font-size:.82rem}
+/* links */
+a{color:#38bdf8;text-decoration:none;transition:color .15s}a:hover{text-decoration:underline;color:#7dd3fc}
+/* responsive @since v6.13.42: 全面移动端适配 */
+@media(max-width:768px){
+  .container{padding:.5rem}
+  .header{padding:1.2rem .8rem}
+  .header h1{font-size:1.1rem}
+  .header .sub{font-size:.72rem}
+  section{padding:1rem;margin:1rem 0;border-radius:10px}
+  section h2{font-size:1rem;margin-bottom:.8rem}
+  .chart-grid{grid-template-columns:1fr;gap:1rem}
+  .meta-row{gap:.5rem}
+  .meta-card{min-width:80px;padding:.5rem .8rem}
+  .meta-card .label{font-size:.62rem}
+  .meta-card .value{font-size:.95rem}
+  .index-row{gap:.5rem}
+  .index-card{min-width:100px;padding:.7rem .9rem}
+  .index-card .idx-name{font-size:.72rem}
+  .index-card .idx-price{font-size:1.2rem}
+  .index-card .idx-chg{font-size:.75rem}
+  .index-card .idx-amt{font-size:.9rem}
+  .funnel-step{min-width:160px;font-size:.72rem;padding:.4rem .8rem}
+  .bar-label{width:120px;font-size:.7rem}
+  .bar-track{height:22px}
+  .bar-fill{font-size:.68rem}
+  th,td{font-size:.68rem;padding:.3rem .35rem}
+  .seg-bar{height:28px}
+  .seg{font-size:.7rem}
+  .legend{font-size:.7rem;gap:.7rem}
+  .flow-card{padding:12px 14px}
+  .flow-card-header .industry-name{font-size:.85rem}
+  .flow-card-header .rank{font-size:1.1rem}
+  .flow-stocks{gap:6px}
+  .flow-stock{font-size:.72rem;padding:2px 8px}
+  .flow-stock span{font-size:.65rem}
+  .flow-card-header .flow-amount{font-size:.8rem}
+  .ai-section-wrap{padding:1rem;margin:1rem 0}
+  .ai-section-wrap h2{font-size:1rem}
+  .ai-section-wrap h3{font-size:.82rem}
+  .ai-markdown{font-size:.78rem}
+  .ai-stock-card-header{padding:10px 14px;gap:8px}
+  .ai-stock-card-body{padding:10px 14px}
+  .ai-stock-card-body .ai-dim{font-size:.75rem}
+  .ai-stock-card-body .ai-dim-label{font-size:.62rem;padding:1px 7px}
+  .alert-item{font-size:.7rem}
+  .footer{padding:1.5rem 1rem;font-size:.7rem}
+  .footer .disclaimer{font-size:.72rem}
+}
+@media(max-width:480px){
+  .container{padding:.3rem}
+  .header{padding:1rem .5rem}
+  .header h1{font-size:.95rem;letter-spacing:.02em}
+  .header .sub{font-size:.65rem}
+  section{padding:.7rem;margin:.7rem 0;border-radius:8px}
+  section h2{font-size:.88rem;margin-bottom:.6rem;padding-bottom:.4rem}
+  .meta-row{gap:.3rem;margin:.8rem 0}
+  .meta-card{min-width:60px;padding:.4rem .45rem;border-radius:8px}
+  .meta-card .label{font-size:.55rem;letter-spacing:.02em}
+  .meta-card .value{font-size:.8rem}
+  .index-row{gap:.3rem;margin:.8rem 0}
+  .index-card{min-width:70px;padding:.5rem .55rem;border-radius:8px;flex:1 1 40%}
+  .index-card .idx-name{font-size:.62rem}
+  .index-card .idx-price{font-size:1rem}
+  .index-card .idx-chg{font-size:.65rem}
+  .index-card .idx-amt{font-size:.75rem}
+  .index-card .idx-pct{font-size:.6rem}
+  .funnel-step{min-width:100%;width:100%;font-size:.68rem;padding:.35rem .6rem;border-radius:4px}
+  .bar-label{width:80px;font-size:.62rem;text-align:left}
+  .bar-row{margin:.35rem 0;gap:.3rem}
+  .bar-track{height:18px}
+  .bar-fill{font-size:.6rem;padding:0 .3rem;min-width:24px}
+  .chart-grid{grid-template-columns:1fr;gap:.7rem}
+  .seg-bar{height:22px}
+  .seg{font-size:.6rem}
+  .legend{font-size:.62rem;gap:.4rem}
+  .legend-dot{width:8px;height:8px}
+  th,td{font-size:.6rem;padding:.2rem .25rem}
+  .badge{font-size:.6rem;padding:1px 6px}
+  .flow-card{padding:10px 12px;border-radius:8px}
+  .flow-card-header{gap:6px;margin-bottom:8px}
+  .flow-card-header .industry-name{font-size:.78rem}
+  .flow-stocks{font-size:.68rem}
+  .flow-card-header .rank{font-size:1rem;min-width:22px}
+  .flow-stocks{gap:4px}
+  .flow-stock{font-size:.72rem}
+  .flow-stock span{font-size:.6rem}
+  .flow-card-header .flow-amount{font-size:.72rem}
+  .ai-section-wrap{padding:.7rem;margin:.7rem 0;border-radius:10px}
+  .ai-section-wrap h2{font-size:.88rem;margin-bottom:.8rem;padding-bottom:.5rem}
+  .ai-section-wrap h3{font-size:.75rem}
+  .ai-markdown{font-size:.72rem;line-height:1.6}
+  .ai-markdown table{font-size:.65rem}
+  .ai-markdown th,.ai-markdown td{padding:.3rem .4rem}
+  .ai-stock-card-header{padding:8px 10px;gap:6px}
+  .ai-stock-card-header .ai-rank{font-size:.9rem;min-width:22px}
+  .ai-stock-card-header .ai-name{font-size:.85rem}
+  .ai-stock-card-header .ai-code{font-size:.65rem}
+  .ai-stock-card-body{padding:8px 10px}
+  .ai-stock-card-body .ai-dim{font-size:.7rem;margin-bottom:6px;line-height:1.5}
+  .ai-stock-card-body .ai-dim-label{font-size:.58rem}
+  .ai-info-card{padding:10px 12px;margin:.5rem 0}
+  .alert-item{font-size:.65rem;gap:.4rem;flex-wrap:wrap}
+  .alert-level{font-size:.6rem;padding:1px 8px}
+  .footer{padding:1.2rem .8rem;font-size:.65rem}
+  .footer .disclaimer{font-size:.68rem}
+}
+@media(max-width:360px){
+  .container{padding:.2rem}
+  .header{padding:.8rem .4rem}
+  .header h1{font-size:.85rem}
+  .meta-card{min-width:50px;padding:.3rem .3rem}
+  .meta-card .value{font-size:.7rem}
+  .index-card{flex:1 1 100%;min-width:60px;padding:.4rem .4rem}
+  .index-card .idx-price{font-size:.9rem}
+  .bar-label{width:60px;font-size:.58rem}
+  th,td{font-size:.55rem;padding:.15rem .2rem}
+  .flow-stocks{flex-direction:column}
+  .flow-stock{font-size:.68rem}
+  .flow-card-header .flow-amount{font-size:.68rem}
+  .funnel-step{font-size:.62rem}
+  .badge{font-size:.55rem}
+  .ai-markdown{font-size:.68rem}
+  .ai-stock-card-body .ai-dim{font-size:.65rem}
+}
+/* @since v6.13.42: 资金去向卡片 */
+.capital-flow{display:grid;grid-template-columns:1fr;gap:10px;margin-top:1rem}
+.flow-card{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:14px 18px;transition:border-color .2s,box-shadow .2s,transform .15s;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.flow-card:hover{border-color:#38bdf8;box-shadow:0 4px 16px rgba(56,189,248,.12);transform:translateY(-1px)}
+.flow-card-header{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.flow-card-header .rank{font-size:1.4rem;font-weight:800;color:#38bdf8;min-width:28px}
+.flow-card-header .industry-name{font-size:1rem;font-weight:700;color:#f8fafc}
+.flow-card-header .flow-amount{font-size:.9rem;font-weight:600;margin-left:auto}
+.flow-stocks{display:flex;flex-wrap:wrap;gap:8px;font-size:.8rem}
+.flow-stock{background:#1a2332;padding:3px 10px;border-radius:6px;color:#94a3b8;white-space:nowrap}
+.flow-stock span{margin-left:4px;font-weight:600}
+.flow-stock strong{color:#e2e8f0}
+.flow-summary{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:18px 22px;margin-top:20px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.top10-conclusion h3{font-size:1rem;color:#38bdf8;margin-bottom:10px;font-weight:700}
+.top10-conclusion p{font-size:.82rem;color:#94a3b8;line-height:1.7;margin-top:8px}
+/* @since v6.13.42: AI分析模块美化 */
+.ai-section-wrap{background:linear-gradient(135deg, #1a2332 0%, #1e293b 50%, #172033 100%);border:1px solid #2d3a4f;border-radius:16px;padding:1.8rem;margin:1.5rem 0;box-shadow:0 4px 20px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.03);position:relative;overflow:hidden}
+.ai-section-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg, #38bdf8, #8b5cf6, #ec4899);opacity:.8}
+.ai-section-wrap h2{font-size:1.2rem;color:#f0f9ff;margin:0 0 1.2rem;padding:0 0 .8rem;border-bottom:1px solid #2d3a4f;font-weight:700;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.ai-section-wrap h2 .ai-icon{font-size:1.4rem}
+.ai-section-wrap h3{font-size:.95rem;color:#38bdf8;margin:1.2rem 0 .6rem;font-weight:700;letter-spacing:.02em}
+.ai-section-wrap h3:first-of-type{margin-top:0}
+.ai-markdown{font-size:.85rem;color:#cbd5e1;line-height:1.8}
+.ai-markdown strong{color:#f0f9ff;font-weight:700}
+.ai-markdown table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.8rem}
+.ai-markdown th{background:#1e3a5f;color:#e2e8f0;padding:.6rem .8rem;text-align:left;font-weight:700;border-bottom:1px solid #334155}
+.ai-markdown td{padding:.55rem .8rem;border-bottom:1px solid #1e293b;color:#cbd5e1}
+.ai-markdown tr:hover td{background:rgba(56,189,248,.03)}
+/* 个股深度研判卡片 */
+.ai-stock-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:1rem}
+.ai-stock-card{background:#1a2332;border:1px solid #2d3a4f;border-radius:14px;overflow:hidden;transition:border-color .25s,box-shadow .25s,transform .2s;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+.ai-stock-card:hover{border-color:#38bdf8;box-shadow:0 6px 24px rgba(56,189,248,.1);transform:translateY(-2px)}
+.ai-stock-card-header{display:flex;align-items:center;gap:12px;padding:16px 20px;background:linear-gradient(135deg, rgba(56,189,248,.06), rgba(139,92,246,.04));border-bottom:1px solid #2d3a4f;flex-wrap:wrap}
+.ai-stock-card-header .ai-rank{font-size:1.1rem;font-weight:800;color:#38bdf8;min-width:30px}
+.ai-stock-card-header .ai-name{font-size:1rem;font-weight:700;color:#f8fafc}
+.ai-stock-card-header .ai-code{font-size:.75rem;color:#94a3b8}
+.ai-stock-card-body{padding:16px 20px}
+.ai-stock-card-body .ai-dim{margin-bottom:10px;font-size:.82rem;line-height:1.7;color:#94a3b8}
+.ai-stock-card-body .ai-dim:last-child{margin-bottom:0}
+.ai-stock-card-body .ai-dim-label{display:inline-block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 10px;border-radius:4px;margin-right:8px;vertical-align:middle}
+.ai-dim-label.overview{background:rgba(56,189,248,.15);color:#38bdf8}
+.ai-dim-label.technical{background:rgba(139,92,246,.15);color:#8b5cf6}
+.ai-dim-label.capital{background:rgba(34,197,94,.15);color:#22c55e}
+.ai-dim-label.fundamental{background:rgba(245,158,11,.15);color:#f59e0b}
+.ai-dim-label.risk{background:rgba(239,68,68,.15);color:#ef4444}
+.ai-dim-label.suggestion{background:rgba(6,182,212,.15);color:#06b6d4}
+.ai-dim strong{color:#e2e8f0}
+/* 市场全景/板块深度结构化卡片 */
+.ai-info-card{background:rgba(56,189,248,.04);border:1px solid rgba(56,189,248,.12);border-radius:10px;padding:14px 18px;margin:.8rem 0}
+.ai-info-card:first-child{margin-top:0}
+.ai-info-card .ai-card-title{font-size:.8rem;font-weight:700;color:#38bdf8;letter-spacing:.04em;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.ai-info-card .ai-card-title .dot{width:6px;height:6px;border-radius:50%;background:#38bdf8;display:inline-block}
+/* 增强资金流向卡片 */
+.flow-card{border-left:3px solid transparent;transition:border-left-color .3s,box-shadow .3s,transform .2s}
+.flow-card:hover{border-left-color:#38bdf8}
+.flow-card-header .flow-amount{margin-left:auto}
+/* @since v6.13.42: 回测指标卡片CSS — 从footer移至head */
+.metric-card-bt{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:13px 10px;text-align:center;transition:border-color .2s,transform .15s}
+.metric-card-bt:hover{border-color:#475569;transform:translateY(-1px)}
+.metric-label-bt{color:#94a3b8;font-size:.68rem;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.metric-value-bt{color:#e2e8f0;font-size:1.1rem;font-weight:700}
+.metric-value-bt.win{color:#22c55e}.metric-value-bt.loss{color:#ef4444}
+</style></head><body>
+<div class="header"><h1>A股短线标的筛选报告</h1><div class="sub">2026-12-30 | 规则版本 v6.33.10</div></div>
+<div class="container">
+<div class="index-row"><div class="index-card"><div class="idx-name">上证指数</div><div class="idx-price">3562.50</div><div class="idx-chg up"><span class="idx-amt">+8.83</span> <span class="idx-pct">+0.25%</span></div></div><div class="index-card"><div class="idx-name">深证成指</div><div class="idx-price">10317.81</div><div class="idx-chg up"><span class="idx-amt">+42.93</span> <span class="idx-pct">+0.42%</span></div></div><div class="index-card"><div class="idx-name">创业板指</div><div class="idx-price">2199.48</div><div class="idx-chg up"><span class="idx-amt">+5.08</span> <span class="idx-pct">+0.23%</span></div></div></div>
+<div class="meta-row">
+<div class="meta-card"><div class="label">预测日期</div><div class="value">2026-12-30</div></div>
+<div class="meta-card"><div class="label">数据日期</div><div class="value">2026-12-29</div></div>
+<div class="meta-card"><div class="label">市场环境</div><div class="value">震荡</div></div>
+<div class="meta-card"><div class="label">建议仓位</div><div class="value">55%</div></div>
+<div class="meta-card"><div class="label">最终推荐</div><div class="value">10只</div></div></div>
+<section><h2>📊 市场全景</h2><div style="text-align:center;margin:1rem 0"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABmsAAAJcCAYAAAAW6pBzAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAASdAAAEnQB3mYfeAAA1exJREFUeJzs3XV4FNf+x/HPStxJSIK7u7u7l5ZSoVBoodSpeyl195a60eLQUtwdiru7e9yTlfvHhiVLnNK7yPv1PDx3Z+bMme/M795fsvnMOccQFFHdLgAAAAAAAAAAALiF0d0FAAAAAAAAAAAA3MwIawAAAAAAAAAAANyIsAYAAAAAAAAAAMCNCGsAAAAAAAAAAADciLAGAAAAAAAAAADAjQhrAAAAAAAAAAAA3IiwBgAAAAAAAAAAwI0IawAAAAAAAAAAANyIsAYAAAAAAAAAAMCNCGsAAAAAAAAAAADciLAGAOAWRqPR+a+g/P391LZN8wK3r1ihrKpUrnAl5RVIzRpV1bB+bdWpXV2hRUL+s+sAAAAA+P8ozPeTKxUQ4K/hwwYqIMD/P7/WRWXKlFS9ujWvWn8VypdVqZLFr1p/AADJEBRR3e7uIgAA/43y5cqoT+8u+vTz7yVJPbt3UtfObbO1mzt/qWbOXqCfv/9EdevUVEJCotp0vNWlTaOGdbV7z34lJiY593l5eapC+bK5F2C3a9ee/ZIkH29vpaSmSpKqVK6g5Yv+kiStWbdJfW4bXKD76dunm7796n2tXbdJ73/0tVb9sz7Hdi2aNdKXn72tEsUjtXrNBvW9/b4C9S9Jo794Vzt37dPX3/6Sb9u5M8epXh3HF55XXntfP/w8tsDXAQAAAPD/1+/Wnpozb7GSkpJzPP7ph6PUqUMb7d6zX2+//7m2bN151WsY8/MX6tKpreLjE/TDz2P1wcejC3V+QIC/Zv41RgsXr9Dob39VVHRMrm2DgwO1bOGfiowI1+kzZ1W/SRfZbLZ/ewuaO2Os6tWtpeTkFB04eER3DXxIF6Ki/3W/AHAzM7u7AADAf6NFs0b6+ftPFRwcqIrly+rxp15VjeqVdfttvbK1PX7ilGbOXqDQ0CIqUTxSsbHxLscrViiraZN/ls1m1+/jpuilV9+V5Hibasn8KbnWkJKaqrKVGstsNmvfzlU6fyFK8xcu0y+/Tbiie+rRraMkqUnj+np95DPq2O2OHNsdOHREkRFFJUnNmzZUhfJldfDQkXz7f+eNF3Rb3x66rW8PlSxZTC+PfO+qfJEBAAAA4H6D7rldH777qmJj4/XLmAn67offFRMb5zxetGiobr2lh7y9vRQUFKijR09c9RqeHPGAunRqK0kKDAyQn59vofv45INRqlqloqpWqajBA/vrk8+/17c/jJHVas3WNjY2XsePn1JkRLiKRUaoU4fWmrdg6b+6h9AiIapdq7okydfXRwkJCQQ1AHAVENYAwA3q8JFjio2LU3BwoPrd2lNWq02nTp+5or5eePYxmc2OHxkrV60r9Pnly5WWp6eHShSPVJGQoCuqoUhIsDp1aO3cHv3db7m2PXv2vNau36zmTRtKknp066Avvv4pz/4NBoN8s3xRuu/eOxUSHKSHH3+RwAYAAAC4znl5eerxR+6X5Bht8uTjD2jIoDv10aff6Mdfxslut2vokLvl7e3lPGf29D9y7c/fz0/bduzWb79P0vyFywpUw8PDB+vZJx9y2XfH7X20aPEKLV+5tkB9mM1mHT16XKmpafL29pK/v59GvvykOrRroS9G/yxvL89s5xw+clyNGtaVJD34wCAZDNn7vRAVow0btxaohrZtmstkMjm3f/hlXIHOAwDkjbAGAG5Qp06fVd/b79PfU35V6dIldMftvfXyyPdUs15bZ5vVy2YoMDAgz37q1K6uXj06SZI2b92h2XMX5djup1/Ha2PmL/dPPfGgKlYo6zxWqWJ55+fDR45f0f3cdUdf5xen4ydO6e8Z8yQ5vqx89tHr2doXCQmWJB08dERVq1TUV5+97XI8JSVVz774pnPbbrfriadHKjk5RfcPvkuSY9q11LQ0PfH0yCuqGQAAAMC1IS0tXa079NWQQXfqoQcGqWjRUAUHB+r1kc9ozbpNstvtGj5soLO9p6eHypcrk2efHdu30pg/Jud7bW9vL33ywSjd1reHc5/NZpPRaFRIcJDGjRmtd97/Ut/+MCbfF8UsFoveeu9z/T5uit5+/QV16thGkvTP2k16980X8625edOGzpfaslq2/B/1HzA833uRpA7tWjo/Hzt2UvPmLy3QeQCAvBHWAMAN7NTpsxrywJOaOW2M5s1fojFjJys9PcN53GbLe9kyk8mkd9540bn9zvtf5Np27bpNzgBl0MD+LmFN5UrlnJ/btG6m6lUrO7crli+bLUiZ8tcsLV222rnt4WHW/UPucm5/+/2lIf5GoyHHqd0uqlC+bI7r6sTGxruENRe99Oq7slltGnb/AMcOO0u7AQAAADeC5OQUff3tL/plzAQ99fgDevCBQfr+p7GKj4/XlAk/ysfbW5I0fuJfWrFyrW7t20Md27eSJP09Y67mzV+qyMgIjXz5SUnShahoLVqyMs9rNqhXW++9/bJq16rm3Hfs+EkNHvqEXn5hhDq0aykPDw+99spT6tO7i5594Q1t274733s5euyk7hnymO6790717tVFn3z+nW69pduVPppsXnzuMZUoHpnjsawzHmRYMvTFJ9m/V10uPT1DTz036mqVBwA3JMIaALjB7di5R31uG6yt23apXNnSql+3pvOYp6dHnue+8uITatigjiRpxcq1Wr5izRXVUC1LOFOvTk2XY2FhRbKFLVu37XIJa+7sf4vzi8LuPfv1y5iJeuWFEdq+c4/mzl9yRTXl5ZVR7yssrIhCi4TomRfy/+IBAAAA4PqRnJyit977XDPnLNTevQf115SfVbpUCUnS5i3b9cwLb8pisei5Zx5xnmOz2TV12mw9NPxe577xE6fJYrHkeI0ypUvo5RdGqE+vri779x84rP53P6BTp89q4JDH9OG7r2rAXbdKkurWrqE508fqz2lz9PlXP+jAwSP53svPv03Qr79Pks1m0+tvfSw/38ypnQ0GvfzCCOf3qHkLlurv6XMlSRER4XrisaFau26zpk2fI0k6dz7Kpd8O7VqqVs1qyk9uL8ddLjExibAGAPJBWAMANzCj0Sibzaat23ZJcvzC/fYbLxTo3PsH36WHM7+IJCQk6unnR+XZPjIy3PlL+sU30iTHWjCtWjYpfPGZgoMD9dxTD0tyTBXw7ItvqlzZUnpo+L0ym81asmyVajVor8SEJEnSQ8Pv1XNPO9rHxcWre597dOrUWfn4eKtli8ZasHB5ga77xDMj5eHhkeuXLwAAAADXt9TUNI14bKhWrlwrby8veXl56t6hT8hisejegf1VtkwpZ9u+fbpp/YYt2rlzj8ZP/EstmjfWb79PcunPYDCoVYvGurP/LerZvZO8Lls/Ztr0OXrqudeVlJQsSbJarXrquVFavWaD3nvrJQUE+MtsNqt/v166rW93zZy9UH+Mn6qVq9a5TI928XveRRc/z80yHdkD99/jDGqOHj2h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" alt="市场全景" style="max-width:100%;border-radius:12px;background:#0f172a"></div></section>
+<section><h2>筛选管道</h2><div class="funnel"><div class="funnel-step " style="width:100%">原始标的池: 500只</div><div class="funnel-step " style="width:93%">硬排除(13项): 467只</div><div class="funnel-step " style="width:43%">信号过滤(27项): 218只</div><div class="funnel-step " style="width:22%">策略匹配(24策略): 113只</div><div class="funnel-step " style="width:12%">微观结构过滤: 61只</div><div class="funnel-step " style="width:12%">行业+同策略限制: 29只</div><div class="funnel-step " style="width:12%">新闻筛查: 29只</div><div class="funnel-step funnel-last" style="width:12%">最终推荐: 10只</div></div></section>
+<section><h2>数据可视化</h2><div class="chart-grid">
+<div><h3 style="font-size:.9rem;color:#cbd5e1;margin-bottom:.5rem">策略分布</h3><div class="seg-bar"><div class="seg" style="width:50.0%;background:#3b82f6">5</div><div class="seg" style="width:20.0%;background:#f59e0b">2</div><div class="seg" style="width:10.0%;background:#ec4899">1</div><div class="seg" style="width:20.0%;background:#f97316">2</div></div><div class="legend"><span class="legend-item"><span class="legend-dot" style="background:#3b82f6"></span> B超跌反弹: 5只 (50%)</span><span class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span> D回调企稳: 2只 (20%)</span><span class="legend-item"><span class="legend-dot" style="background:#ec4899"></span> E资金埋伏: 1只 (10%)</span><span class="legend-item"><span class="legend-dot" style="background:#f97316"></span> H地量见底: 2只 (20%)</span></div></div>
+<div><h3 style="font-size:.9rem;color:#cbd5e1;margin-bottom:.5rem">硬排除TOP5</h3><div class="bar-row"><div class="bar-label">涨停</div><div class="bar-track"><div class="bar-fill" style="width:100.0%">33</div></div></div></div>
+<div><h3 style="font-size:.9rem;color:#cbd5e1;margin-bottom:.5rem">各策略数量</h3><div class="bar-row"><div class="bar-label">B 超跌反弹</div><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#3b82f6">5</div></div></div><div class="bar-row"><div class="bar-label">D 回调企稳</div><div class="bar-track"><div class="bar-fill" style="width:40.0%;background:#f59e0b">2</div></div></div><div class="bar-row"><div class="bar-label">E 资金埋伏</div><div class="bar-track"><div class="bar-fill" style="width:20.0%;background:#ec4899">1</div></div></div><div class="bar-row"><div class="bar-label">H 地量见底</div><div class="bar-track"><div class="bar-fill" style="width:40.0%;background:#f97316">2</div></div></div></div>
+<div><h3 style="font-size:.9rem;color:#cbd5e1;margin-bottom:.5rem">概述</h3><div style="font-size:.8rem;color:#cbd5e1">全市场→500只入围→467只通过硬排除→218只通过信号过滤→113只匹配策略→61只通过微观结构→29只通过行业限制→29只通过新闻筛查→<strong style="color:#38bdf8">最终10只</strong></div></div>
+</div></section>
+<section><h2>系统告警</h2><div class="alert-list"><div class="alert-item"><span class="alert-level warning">WARNING</span><span class="alert-msg">[2026-12-30 02:02:58] [WARNING] 行业缓存: 行业缓存.json 缺失/无效，需从仓库同步</span></div><div class="alert-item"><span class="alert-level warning">WARNING</span><span class="alert-msg">[2026-12-30 02:02:58] [WARNING] 行业缓存: 二级行业缓存.json 缺失/无效，需从仓库同步</span></div><div class="alert-item"><span class="alert-level info">INFO</span><span class="alert-msg">[2026-12-30 02:03:00] [INFO] 真实收益: 已采集 1 条次日真实收益 (涉及 1 个文件)</span></div><div class="alert-item"><span class="alert-level info">INFO</span><span class="alert-msg">[2026-12-30 02:03:00] [INFO] 极端行情: 上证3562 涨跌0.25%</span></div><div class="alert-item"><span class="alert-level info">INFO</span><span class="alert-msg">[2026-12-30 02:03:18] [INFO] 大盘环境: 上证3562 涨跌0.25%</span></div><div class="alert-item"><span class="alert-level info">INFO</span><span class="alert-msg">[2026-12-30 02:03:18] [INFO] 大盘环境: 判断: 震荡 仓位55%</span></div><div class="alert-item"><span class="alert-level info">INFO</span><span class="alert-msg">[2026-12-30 02:04:35] [INFO] 行情采集: 腾讯(一级) 成功拉取 4953 只</span></div><div class="alert-item"><span class="alert-level info">INFO</span><span class="alert-msg">[2026-12-30 02:04:48] [INFO] 硬排除: 通过467只 排除33只 7日推荐1只</span></div><div class="alert-item"><span class="alert-level info">INFO</span><span class="alert-msg">[2026-12-30 02:05:25] [INFO] 信号过滤: 通过218只 排除249只</span></div><div class="alert-item"><span class="alert-level info">INFO</span><span class="alert-msg">[2026-12-30 02:05:58] [INFO] 新闻筛查: 全部通过，未发现利空</span></div><div class="alert-item"><span class="alert-level info">INFO</span><span class="alert-msg">[2026-12-30 02:06:19] [INFO] Markdown: 已输出至 /workspace/短线标的_2026-12-30.md</span></div></div></section>
+<section><h2>最终推荐标的</h2><div style="margin-bottom:.5rem;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:.6rem .9rem;font-size:.78rem;color:#cbd5e1"><b style="color:#22c55e">🎯 买入池</b> <span style="color:#e2e8f0">▸ 候选 10 只 → 买入池 1 只（9 只因期望过滤剔除）</span> <span style="color:#94a3b8;font-size:.7rem">（候选表全量展示，🎯 标记进入买入池的标的）</span><div style="font-size:.7rem;color:#94a3b8;margin-top:.3rem">未进买入池：百亚股份(003006)、华亚智能(003043)、蔚蓝锂芯(002245)、圣阳股份(002580)、丰元股份(002805)、拓邦股份(002139)、智微智能(001339)、张江高科(600895)、智度股份(000676)</div></div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>#</th><th>TOP10</th><th>买入池</th><th>PK</th><th>策略</th><th>标的</th><th>代码</th><th>行业</th><th>二级行业</th><th>涨跌幅</th><th>开盘</th><th>收盘</th><th>振幅</th><th>60日高</th><th>60日低</th><th>档位</th><th>7日</th><th>评分</th><th>置信</th><th>进场</th><th>止损</th><th>止盈</th><th>盈亏比</th><th>回测</th></tr></thead>
+<tbody><tr class="strat_b"><td>1</td><td>⭐</td><td class="buy-col"></td><td> </td><td><span class="badge strat_b">B</span></td>
+        <td><a href="https://quote.eastmoney.com/sz003006.html" target="_blank">百亚股份</a></td><td>003006</td><td>轻工制造</td><td>美容护理</td>
+        <td class="down">-8.29%</td><td>20.41</td><td>18.47</td>
+        <td>11.12%</td><td>24.98 (+35.2%)</td><td>17.66 (+4.6%)</td><td class="tier tier1">档位1</td><td>1 (B)</td><td>30</td><td class="conf high">★★★</td>
+        <td class="entry">17.92</td><td>17.29</td><td>19.17</td><td>1.98</td><td></td></tr><tr class="strat_b"><td>2</td><td>⭐</td><td class="buy-col"></td><td>🏆</td><td><span class="badge strat_b">B</span></td>
+        <td><a href="https://quote.eastmoney.com/sz003043.html" target="_blank">华亚智能</a></td><td>003043</td><td>电子</td><td>通用设备</td>
+        <td class="down">-3.81%</td><td>49.89</td><td>48.00</td>
+        <td>5.61%</td><td>63.52 (+32.3%)</td><td>36.00 (+33.3%)</td><td class="tier tier2">档位2</td><td>1 (B)</td><td>30</td><td class="conf high">★★★</td>
+        <td class="entry">47.37</td><td>45.71</td><td>50.69</td><td>2.0</td><td></td></tr><tr class="strat_b"><td>3</td><td>⭐</td><td class="buy-col"></td><td> </td><td><span class="badge strat_b">B</span></td>
+        <td><a href="https://quote.eastmoney.com/sz002245.html" target="_blank">蔚蓝锂芯</a></td><td>002245</td><td>电力设备</td><td>电池</td>
+        <td class="down">-6.82%</td><td>11.30</td><td>10.52</td>
+        <td>9.39%</td><td>17.20 (+63.5%)</td><td>9.11 (+15.5%)</td><td class="tier tier1">档位1</td><td>1 (B)</td><td>29</td><td class="conf high">★★★</td>
+        <td class="entry">10.22</td><td>9.86</td><td>10.94</td><td>2.0</td><td></td></tr><tr class="strat_b"><td>4</td><td>⭐</td><td class="buy-col"></td><td> </td><td><span class="badge strat_b">B</span></td>
+        <td><a href="https://quote.eastmoney.com/sz002580.html" target="_blank">圣阳股份</a></td><td>002580</td><td>电力设备</td><td>电池</td>
+        <td class="down">-7.94%</td><td>15.60</td><td>14.50</td>
+        <td>9.02%</td><td>21.47 (+48.1%)</td><td>14.17 (+2.3%)</td><td class="tier tier1">档位1</td><td>1 (B)</td><td>29</td><td class="conf high">★★★</td>
+        <td class="entry">14.08</td><td>13.59</td><td>15.07</td><td>2.02</td><td></td></tr><tr class="strat_b"><td>5</td><td>⭐</td><td class="buy-col"></td><td> </td><td><span class="badge strat_b">B</span></td>
+        <td><a href="https://quote.eastmoney.com/sz002805.html" target="_blank">丰元股份</a></td><td>002805</td><td>电子</td><td>电池</td>
+        <td class="down">-7.77%</td><td>13.26</td><td>12.23</td>
+        <td>9.88%</td><td>21.38 (+74.8%)</td><td>10.61 (+15.3%)</td><td class="tier tier1">档位1</td><td>1 (B)</td><td>26</td><td class="conf high">★★★</td>
+        <td class="entry">11.87</td><td>11.45</td><td>12.70</td><td>1.98</td><td></td></tr><tr class="strat_d"><td>6</td><td>⭐</td><td class="buy-col"></td><td> </td><td><span class="badge strat_d">D</span></td>
+        <td><a href="https://quote.eastmoney.com/sz002139.html" target="_blank">拓邦股份</a></td><td>002139</td><td>电力设备</td><td>消费电子</td>
+        <td class="up">+4.59%</td><td>12.28</td><td>12.99</td>
+        <td>7.17%</td><td>13.05 (+0.5%)</td><td>8.57 (+51.6%)</td><td class="tier tier3">档位3</td><td>1 (D)</td><td>32</td><td class="conf high">★★★</td>
+        <td class="entry">12.57</td><td>12.13</td><td>13.32</td><td>1.7</td><td></td></tr><tr class="strat_d"><td>7</td><td>⭐</td><td class="buy-col"></td><td>🏆</td><td><span class="badge strat_d">D</span></td>
+        <td><a href="https://quote.eastmoney.com/sz001339.html" target="_blank">智微智能</a></td><td>001339</td><td>电子</td><td>计算机设备</td>
+        <td class="up">+5.03%</td><td>60.88</td><td>64.57</td>
+        <td>9.09%</td><td>73.08 (+13.2%)</td><td>48.56 (+33.0%)</td><td class="tier tier2">档位2</td><td>1 (D)</td><td>32</td><td class="conf high">★★★</td>
+        <td class="entry">62.70</td><td>60.51</td><td>66.46</td><td>1.72</td><td></td></tr><tr class="strat_e"><td>8</td><td>⭐</td><td class="buy-col">🎯</td><td>👑</td><td><span class="badge strat_e">E</span></td>
+        <td><a href="https://quote.eastmoney.com/sh600391.html" target="_blank">航发科技</a></td><td>600391</td><td>国防军工</td><td>航天航空</td>
+        <td class="up">+0.34%</td><td>37.77</td><td>38.03</td>
+        <td>4.06%</td><td>46.79 (+23.0%)</td><td>28.18 (+35.0%)</td><td class="tier tier2">档位2</td><td>1 (E)</td><td>27</td><td class="conf high">★★★</td>
+        <td class="entry">37.02</td><td>35.84</td><td>38.87</td><td>1.57</td><td></td></tr><tr class="strat_h"><td>9</td><td>⭐</td><td class="buy-col"></td><td> </td><td><span class="badge strat_h">H</span></td>
+        <td><a href="https://quote.eastmoney.com/sh600895.html" target="_blank">张江高科</a></td><td>600895</td><td>房地产</td><td>房地产</td>
+        <td class="down">-0.59%</td><td>28.40</td><td>28.43</td>
+        <td>6.01%</td><td>31.42 (+10.5%)</td><td>22.30 (+27.5%)</td><td class="tier tier2">档位2</td><td>1 (H)</td><td>23</td><td class="conf high">★★★</td>
+        <td class="entry">27.84</td><td>26.95</td><td>29.51</td><td>1.88</td><td></td></tr><tr class="strat_h"><td>10</td><td>⭐</td><td class="buy-col"></td><td>🏆</td><td><span class="badge strat_h">H</span></td>
+        <td><a href="https://quote.eastmoney.com/sz000676.html" target="_blank">智度股份</a></td><td>000676</td><td>社会服务</td><td>互联网服务</td>
+        <td class="up">+0.00%</td><td>6.45</td><td>6.45</td>
+        <td>3.10%</td><td>7.27 (+12.7%)</td><td>5.53 (+16.6%)</td><td class="tier tier2">档位2</td><td>1 (H)</td><td>20</td><td class="conf high">★★★</td>
+        <td class="entry">6.41</td><td>6.20</td><td>6.79</td><td>1.81</td><td></td></tr></tbody></table></div>
+<div style="margin-top:1rem;background:#1a2332;border:1px solid #334155;border-radius:8px;padding:.9rem 1.2rem;font-size:.75rem;color:#94a3b8;line-height:1.8">
+<div style="color:#38bdf8;font-weight:700;margin-bottom:.4rem">回测列说明</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:.3rem 1.5rem">
+<div><span style="color:#e2e8f0;font-weight:600">格式</span>：每个样本对应一个图标，多个图标顺序排列，如 <code style="background:#0f172a;padding:1px 6px;border-radius:3px;color:#22c55e">🟢🟢</code> 表示2笔盈利样本</div>
+<div><span style="color:#22c55e;font-weight:600">🟢</span> 盈利样本</div>
+<div><span style="color:#ef4444;font-weight:600">🔴</span> 亏损样本</div>
+<div><span style="color:#94a3b8;font-weight:600">⚪</span> 后续K线不足或未形成有效胜负</div>
+<div><span style="color:#f59e0b;font-weight:600">⚠️</span> 历史有限价单未成交（当日最低价&gt;进场价）</div>
+<div><span style="color:#64748b;font-weight:600">空白</span> 无可匹配历史样本</div>
+</div>
+<div style="margin-top:.5rem;color:#64748b;font-size:.7rem">模拟口径：90天推荐历史，按进场/止损/止盈模拟，单笔最大持仓10交易日，T+1规则，未计入滑点/手续费/涨跌停无法成交。</div>
+</div></section>
+<section><h2>策略说明</h2><table>
+<thead><tr><th style="width:18%">策略</th><th style="width:48%">条件</th><th style="width:16%">仓位(震荡)</th><th style="width:18%">仓位(弱市)</th></tr></thead>
+<tbody>
+<tr><td><span class="badge strat_a">A动量延续</span></td><td style="white-space:normal;word-break:break-all">涨3-7%+量比1.5-3.0+弱市/极端上涨关闭</td><td>12-17%</td><td>0%(关闭)</td></tr>
+<tr><td><span class="badge strat_b">B超跌反弹</span></td><td style="white-space:normal;word-break:break-all">跌2.5-9.5%+振幅>3%+反弹确认(close>low*1.01)+深度跌幅加分</td><td>8-10%</td><td>5-8%</td></tr>
+<tr><td><span class="badge strat_c">C事件驱动</span></td><td style="white-space:normal;word-break:break-all">涨1-2%+量比≥1.0或财报季+弱市关闭</td><td>10-12%</td><td>0%(关闭)</td></tr>
+<tr><td><span class="badge strat_d">D回调企稳</span></td><td style="white-space:normal;word-break:break-all">涨3-6%(弱市上限7%)+振幅1.5-10%+阳线+弱市不折扣</td><td>12-15%</td><td>8-12%</td></tr>
+<tr><td><span class="badge strat_e">E资金埋伏</span></td><td style="white-space:normal;word-break:break-all">涨0-1%+主力流入>3000万(代理vr≥0.6+to≥0.5%)+弱市不折扣</td><td>5-8%</td><td>3-5%</td></tr>
+<tr><td><span class="badge strat_f">F主力资金</span></td><td style="white-space:normal;word-break:break-all">涨0-1%+主力流入>5000万+近5日持续≥3日+弱市不折扣</td><td>3-5%</td><td>3-5%</td></tr>
+<tr><td><span class="badge strat_g">G横盘突破</span></td><td style="white-space:normal;word-break:break-all">涨1.0-3.0%+振幅1.5-6%+量比≥1.0阳线+弱市不折扣低吸</td><td>8-10%</td><td>5-8%</td></tr>
+<tr><td><span class="badge strat_h">H地量见底</span></td><td style="white-space:normal;word-break:break-all">涨-3~1.0%+量比<1.0+锤子线/十字星阳线+弱市放宽</td><td>5-8%</td><td>3-5%</td></tr>
+<tr><td><span class="badge strat_i">I均线突破</span></td><td style="white-space:normal;word-break:break-all">MA5/10/20粘合<4%+放量vr≥1.0阳线+收盘≥均线×0.98+弱市跳过</td><td>8-10%</td><td>5-8%</td></tr>
+<tr><td><span class="badge strat_j">J龙回头</span></td><td style="white-space:normal;word-break:break-all">20日强势股+回调6-25%+缩量vr<1.0收阳+弱市跳过</td><td>8-10%</td><td>5-8%</td></tr>
+<tr><td><span class="badge strat_k">K缺口回补</span></td><td style="white-space:normal;word-break:break-all">前日跳空高开1-7%+回踩缺口上沿确认+收阳+弱市跳过</td><td>8-10%</td><td>5-8%</td></tr>
+<tr><td><span class="badge strat_l">L黄金坑</span></td><td style="white-space:normal;word-break:break-all">5日急跌≥5%+V型反弹≥2%+放量vr≥1.0收阳+弱市跳过</td><td>8-10%</td><td>5-8%</td></tr>
+<tr><td><span class="badge strat_m">M涨停回调</span></td><td style="white-space:normal;word-break:break-all">近5日涨停+回调4-25%+缩量vr<1.0收阳+弱市跳过</td><td>6-8%</td><td>3-5%</td></tr>
+<tr><td><span class="badge strat_n">N新高突破</span></td><td style="white-space:normal;word-break:break-all">收盘≥20日新高×0.99+放量vr≥1.0阳线+弱市跳过</td><td>8-10%</td><td>5-8%</td></tr>
+<tr><td><span class="badge strat_o">O回踩均线</span></td><td style="white-space:normal;word-break:break-all">60日涨>15%+回踩MA20±3%+缩量vr<1.0收阳+弱市跳过</td><td>8-10%</td><td>5-8%</td></tr>
+<tr><td><span class="badge strat_p">P地量反弹</span></td><td style="white-space:normal;word-break:break-all">连续3日缩量至地量+当日放量vr≥1.2+涨1.0-5%阳线+弱市跳过</td><td>6-8%</td><td>3-5%</td></tr>
+<tr><td><span class="badge strat_q">Q W底突破</span></td><td style="white-space:normal;word-break:break-all">20日内两底相差<5%+放量vr≥1.2突破颈线+阳线+弱市跳过</td><td>8-10%</td><td>5-8%</td></tr>
+<tr><td><span class="badge strat_r">R 主力共振(强)</span></td><td style="white-space:normal;word-break:break-all">底仓≥3分+起爆≥4分双重共振+多因子同步确认+弱市不折扣</td><td>8-10%</td><td>5-8%</td></tr>
+<tr><td><span class="badge strat_s">S 主力共振(弱)</span></td><td style="white-space:normal;word-break:break-all">底仓≥2分+起爆≥3分双重共振+弱市降仓位</td><td>5-8%</td><td>3-5%</td></tr>
+<tr><td><span class="badge strat_t">T 主力观察</span></td><td style="white-space:normal;word-break:break-all">底仓≥2分+起爆≥2分预共振+待确认信号+弱市不推荐</td><td>3-5%</td><td>0%(关闭)</td></tr>
+<tr><td><span class="badge strat_u">U 涨停追击</span></td><td style="white-space:normal;word-break:break-all">涨3-9%+量比≥1.5+换手≥3%+小盘<100亿+涨停基因+振幅>3%+收阳</td><td>5-8%</td><td>3-5%</td></tr>
+<tr><td><span class="badge strat_v">V 业绩预告跳空</span></td><td style="white-space:normal;word-break:break-all">涨2-7%+量比≥1.2+收阳+财报季(1/3/4/8/10月)+非亏损+弱市关闭</td><td>5-8%</td><td>0%(关闭)</td></tr>
+<tr><td><span class="badge strat_w">W 龙虎榜承接</span></td><td style="white-space:normal;word-break:break-all">龙虎榜机构净买&gt;0+回调-3~1%+缩量vr&lt;1.0企稳收阳(close≥open×0.98)</td><td>5-8%</td><td>3-5%</td></tr>
+<tr><td><span class="badge strat_x">X 板块共振跟随</span></td><td style="white-space:normal;word-break:break-all">行业资金净流入前10+涨0-2%+量比≥1.2+收阳+弱市关闭</td><td>5-8%</td><td>0%(关闭)</td></tr>
+</tbody></table></section>
+<section><h2>👑 跨策略冠军PK</h2><div class="pk-summary">
+<p style="color:#94a3b8;font-size:.85rem;margin-bottom:1rem">所有策略获胜者(含独苗)在12个维度对决+历史回测盈利加成+历史板块参考，总分最高者加冕👑冠军</p>
+<div class="pk-card" style="background:linear-gradient(135deg,#1e293b,#2d3748);border-radius:12px;padding:1.2rem;margin-bottom:.75rem;border:2px solid #fbbf24">
+<div style="color:#fbbf24;font-size:1.3rem;margin-bottom:.25rem">👑 <strong>航发科技</strong> (600391) — 冠军得分 6.55</div>
+<div style="color:#94a3b8;font-size:.8rem">挑战者: 智度股份(000676)</div>
+</div></div></section>
+<section><h2>同策略PK</h2><div class="pk-summary">
+<p style="color:#94a3b8;font-size:.85rem;margin-bottom:1rem">同策略标的在12维度对决，全0时自动降级为技术面3维度(涨跌幅/量比/换手率)，🏆为组内获胜者</p>
+<div class="pk-card" style="background:#1e293b;border-radius:12px;padding:1rem;margin-bottom:.75rem;border-left:4px solid #38bdf8">
+<div style="font-weight:bold;color:#e2e8f0;margin-bottom:.5rem"><span class="badge strat_b" style="display:inline-block;margin-right:.5rem">B</span> 5只同策略对决</div>
+<div style="color:#38bdf8;font-size:1.1rem;margin-bottom:.25rem">🏆 <strong>华亚智能</strong> (003043) — PK得分 7.5/12</div>
+<div style="color:#94a3b8;font-size:.8rem">败方: 百亚股份(003006)0.0分, 蔚蓝锂芯(002245)1.5分, 圣阳股份(002580)0.5分, 丰元股份(002805)3.5分</div>
+</div>
+<div class="pk-card" style="background:#1e293b;border-radius:12px;padding:1rem;margin-bottom:.75rem;border-left:4px solid #38bdf8">
+<div style="font-weight:bold;color:#e2e8f0;margin-bottom:.5rem"><span class="badge strat_d" style="display:inline-block;margin-right:.5rem">D</span> 2只同策略对决</div>
+<div style="color:#38bdf8;font-size:1.1rem;margin-bottom:.25rem">🏆 <strong>智微智能</strong> (001339) — PK得分 8.5/12</div>
+<div style="color:#94a3b8;font-size:.8rem">败方: 拓邦股份(002139)3.5分</div>
+</div>
+<div class="pk-card" style="background:#1e293b;border-radius:12px;padding:1rem;margin-bottom:.75rem;border-left:4px solid #38bdf8">
+<div style="font-weight:bold;color:#e2e8f0;margin-bottom:.5rem"><span class="badge strat_h" style="display:inline-block;margin-right:.5rem">H</span> 2只同策略对决</div>
+<div style="color:#38bdf8;font-size:1.1rem;margin-bottom:.25rem">🏆 <strong>智度股份</strong> (000676) — PK得分 7.5/12</div>
+<div style="color:#94a3b8;font-size:.8rem">败方: 张江高科(600895)3.5分</div>
+</div>
+</div></section>
+<section><h2>资金去向（行业主力净流入排名）</h2>
+<div class="capital-flow"><div class="flow-card">
+<div class="flow-card-header"><span class="rank">#1</span><span class="industry-name">银行</span><span class="flow-amount" style="color:#22c55e">↑36.22亿</span></div>
+<div class="flow-chg">涨跌幅 +0.85% | 流入:36.22亿 流出:—</div>
+<div class="flow-stocks"><span class="flow-stock">—</span></div></div>
+<div class="flow-card">
+<div class="flow-card-header"><span class="rank">#2</span><span class="industry-name">通信设备</span><span class="flow-amount" style="color:#22c55e">↑23.34亿</span></div>
+<div class="flow-chg">涨跌幅 +2.62% | 流入:23.34亿 流出:—</div>
+<div class="flow-stocks"><span class="flow-stock">—</span></div></div>
+<div class="flow-card">
+<div class="flow-card-header"><span class="rank">#3</span><span class="industry-name">计算机设备</span><span class="flow-amount" style="color:#22c55e">↑19.03亿</span></div>
+<div class="flow-chg">涨跌幅 +3.47% | 流入:19.03亿 流出:—</div>
+<div class="flow-stocks"><span class="flow-stock">—</span></div></div>
+<div class="flow-card">
+<div class="flow-card-header"><span class="rank">#4</span><span class="industry-name">IT服务</span><span class="flow-amount" style="color:#22c55e">↑17.75亿</span></div>
+<div class="flow-chg">涨跌幅 +2.87% | 流入:17.75亿 流出:—</div>
+<div class="flow-stocks"><span class="flow-stock">—</span></div></div>
+<div class="flow-card">
+<div class="flow-card-header"><span class="rank">#5</span><span class="industry-name">汽车零部件</span><span class="flow-amount" style="color:#22c55e">↑17.23亿</span></div>
+<div class="flow-chg">涨跌幅 +1.23% | 流入:17.23亿 流出:—</div>
+<div class="flow-stocks"><span class="flow-stock">—</span></div></div>
+<div class="flow-card">
+<div class="flow-card-header"><span class="rank">#6</span><span class="industry-name">元件</span><span class="flow-amount" style="color:#22c55e">↑14.10亿</span></div>
+<div class="flow-chg">涨跌幅 +1.27% | 流入:14.10亿 流出:—</div>
+<div class="flow-stocks"><span class="flow-stock">华亚智能</span><span class="flow-stock">丰元股份</span><span class="flow-stock">智微智能</span></div></div>
+<div class="flow-card">
+<div class="flow-card-header"><span class="rank">#7</span><span class="industry-name">软件开发</span><span class="flow-amount" style="color:#22c55e">↑13.17亿</span></div>
+<div class="flow-chg">涨跌幅 +4.14% | 流入:13.17亿 流出:—</div>
+<div class="flow-stocks"><span class="flow-stock">—</span></div></div>
+<div class="flow-card">
+<div class="flow-card-header"><span class="rank">#8</span><span class="industry-name">白酒</span><span class="flow-amount" style="color:#22c55e">↑7.58亿</span></div>
+<div class="flow-chg">涨跌幅 +0.68% | 流入:7.58亿 流出:—</div>
+<div class="flow-stocks"><span class="flow-stock">—</span></div></div>
+<div class="flow-card">
+<div class="flow-card-header"><span class="rank">#9</span><span class="industry-name">保险</span><span class="flow-amount" style="color:#22c55e">↑6.00亿</span></div>
+<div class="flow-chg">涨跌幅 +0.87% | 流入:6.00亿 流出:—</div>
+<div class="flow-stocks"><span class="flow-stock">—</span></div></div>
+<div class="flow-card">
+<div class="flow-card-header"><span class="rank">#10</span><span class="industry-name">半导体</span><span class="flow-amount" style="color:#22c55e">↑5.72亿</span></div>
+<div class="flow-chg">涨跌幅 +1.03% | 流入:5.72亿 流出:—</div>
+<div class="flow-stocks"><span class="flow-stock">华亚智能</span><span class="flow-stock">丰元股份</span><span class="flow-stock">智微智能</span></div></div>
+<div class="flow-card">
+<div class="flow-card-header"><span class="rank">#11</span><span class="industry-name">钢铁</span><span class="flow-amount" style="color:#ef4444">↓3.99亿</span></div>
+<div class="flow-chg">涨跌幅 — | 流入:— 流出:3.99亿</div>
+<div class="flow-stocks"><span class="flow-stock">—</span></div></div>
+<div class="flow-card">
+<div class="flow-card-header"><span class="rank">#12</span><span class="industry-name">煤炭开采加工</span><span class="flow-amount" style="color:#ef4444">↓4.14亿</span></div>
+<div class="flow-chg">涨跌幅 — | 流入:— 流出:4.14亿</div>
+<div class="flow-stocks"><span class="flow-stock">—</span></div></div>
+<div class="flow-card">
+<div class="flow-card-header"><span class="rank">#13</span><span class="industry-name">化学制药</span><span class="flow-amount" style="color:#ef4444">↓4.65亿</span></div>
+<div class="flow-chg">涨跌幅 — | 流入:— 流出:4.65亿</div>
+<div class="flow-stocks"><span class="flow-stock">—</span></div></div>
+<div class="flow-card">
+<div class="flow-card-header"><span class="rank">#14</span><span class="industry-name">小金属</span><span class="flow-amount" style="color:#ef4444">↓5.27亿</span></div>
+<div class="flow-chg">涨跌幅 — | 流入:— 流出:5.27亿</div>
+<div class="flow-stocks"><span class="flow-stock">—</span></div></div>
+<div class="flow-card">
+<div class="flow-card-header"><span class="rank">#15</span><span class="industry-name">机场航运</span><span class="flow-amount" style="color:#ef4444">↓7.02亿</span></div>
+<div class="flow-chg">涨跌幅 — | 流入:— 流出:7.02亿</div>
+<div class="flow-stocks"><span class="flow-stock">—</span></div></div>
+<div class="section" style="margin-top:1rem"><h4 style="color:#ef4444">⚠️ 资金流出TOP5</h4><div class="flow-grid"><div class="flow-card" style="border-left:3px solid #ef4444"><div class="flow-card-header"><span class="rank" style="color:#ef4444">流出</span><span class="industry-name">电池</span><span class="flow-amount" style="color:#ef4444">↓28.56亿</span></div></div><div class="flow-card" style="border-left:3px solid #ef4444"><div class="flow-card-header"><span class="rank" style="color:#ef4444">流出</span><span class="industry-name">光伏设备</span><span class="flow-amount" style="color:#ef4444">↓14.27亿</span></div></div><div class="flow-card" style="border-left:3px solid #ef4444"><div class="flow-card-header"><span class="rank" style="color:#ef4444">流出</span><span class="industry-name">电力</span><span class="flow-amount" style="color:#ef4444">↓12.28亿</span></div></div><div class="flow-card" style="border-left:3px solid #ef4444"><div class="flow-card-header"><span class="rank" style="color:#ef4444">流出</span><span class="industry-name">工业金属</span><span class="flow-amount" style="color:#ef4444">↓8.20亿</span></div></div><div class="flow-card" style="border-left:3px solid #ef4444"><div class="flow-card-header"><span class="rank" style="color:#ef4444">流出</span><span class="industry-name">建筑装饰</span><span class="flow-amount" style="color:#ef4444">↓7.19亿</span></div></div></div></div></div></section>
+<section><h2>🔮 预测上涨板块（下一交易日）</h2>
+<div class="flow-grid"><div class="flow-card">
+<div class="flow-card-header"><span class="rank">#1</span><span class="industry-name">元件</span><span class="flow-amount" style="color:#22c55e">↑ 76.0分</span></div>
+<div class="flow-chg">连续流入 2天 | 趋势 ↑ 转流入 | 今日净流入 +14.10亿</div>
+<div class="flow-stocks"><span class="flow-stock">华亚智能</span><span class="flow-stock">丰元股份</span><span class="flow-stock">智微智能</span></div></div>
+<div class="flow-card">
+<div class="flow-card-header"><span class="rank">#2</span><span class="industry-name">银行</span><span class="flow-amount" style="color:#22c55e">↑ 68.0分</span></div>
+<div class="flow-chg">连续流入 1天 | 趋势 ↑ 转流入 | 今日净流入 +36.22亿</div>
+<div class="flow-stocks"><span class="flow-stock">—</span></div></div>
+<div class="flow-card">
+<div class="flow-card-header"><span class="rank">#3</span><span class="industry-name">计算机设备</span><span class="flow-amount" style="color:#22c55e">↑ 68.0分</span></div>
+<div class="flow-chg">连续流入 1天 | 趋势 ↑ 转流入 | 今日净流入 +19.03亿</div>
+<div class="flow-stocks"><span class="flow-stock">—</span></div></div>
+<div class="flow-card">
+<div class="flow-card-header"><span class="rank">#4</span><span class="industry-name">保险</span><span class="flow-amount" style="color:#22c55e">↑ 68.0分</span></div>
+<div class="flow-chg">连续流入 1天 | 趋势 ↑ 转流入 | 今日净流入 +6.00亿</div>
+<div class="flow-stocks"><span class="flow-stock">—</span></div></div>
+<div class="flow-card">
+<div class="flow-card-header"><span class="rank">#5</span><span class="industry-name">白酒</span><span class="flow-amount" style="color:#22c55e">↑ 59.4分</span></div>
+<div class="flow-chg">连续流入 1天 | 趋势 ↑ 转流入 | 今日净流入 +7.58亿</div>
+<div class="flow-stocks"><span class="flow-stock">—</span></div></div></div></section>
+<div class="ai-section-wrap">
+<h2><span class="ai-icon">🌐</span>AI 策略分析 — 市场全景</h2>
+<div class="ai-markdown"><h3>1.1 大盘环境：震荡格局</h3>
+<div class="ai-dim"><strong>上证指数</strong>：3562.5（+0.25%），涨跌 +8.83点</div>
+<div class="ai-dim"><strong>深证成指</strong>：10317.81（+0.42%），涨跌 +42.93点</div>
+<h3>1.2 市场情绪与宽度</h3>
+<div class="ai-dim"><strong>市场情绪</strong>：🔥🔥 偏暖（涨停68家）</div>
+<div class="ai-dim"><strong>研判</strong>：涨停家数&gt;50家，赚钱效应较好，可适度参与短线机会</div>
+<div class="ai-dim"><strong>市场风格</strong>：低吸型（超跌/回调策略为主），市场风格偏向价值修复</div>
+<h3>1.3 筛选漏斗全景</h3>
+<table>
+<tr><th>阶段</th><th>数量</th><th>过滤率</th><th>说明</th></tr>
+<tr><td>原始池</td><td>500</td><td>-</td><td>全市场满足基本条件的标的</td></tr>
+<tr><td>硬排除</td><td>467</td><td>6.6%</td><td>13项硬性排除</td></tr>
+<tr><td>信号过滤</td><td>218</td><td>53.3%</td><td>27项信号过滤</td></tr>
+<tr><td>策略匹配</td><td>113</td><td>48.2%</td><td>20策略匹配</td></tr>
+<tr><td>微观结构</td><td>61</td><td>46.0%</td><td>流动性+消息敏感度</td></tr>
+<tr><td>行业限制</td><td>29</td><td>52.5%</td><td>行业集中度控制</td></tr>
+<tr><td>**最终推荐**</td><td>**10**</td><td>**98.0%**</td><td>精选标的</td></tr>
+</table>
+<h3>1.4 资金流向</h3>
+<div class="ai-dim">推荐标的主力净流出合计：7052万</div>
+<div class="ai-dim">平均主力净流出：705万/只 → <strong>主力资金偏空，注意风险控制</strong></div>
+<h3>1.5 策略分布概览</h3>
+<p>策略分布：B 超跌反弹(5只) | D 回调企稳(2只) | H 地量见底(2只) | E 资金埋伏(1只)</p>
+<p>趋势追涨型：0只 | 超跌低吸型：9只 | 埋伏观察型：1只</p></div>
+</div><div class="ai-section-wrap">
+<h2><span class="ai-icon">📊</span>AI 策略分析 — 板块深度研判</h2>
+<div class="ai-markdown"><h3>2.1 涨停板块热度</h3>
+<table>
+<tr><th>排名</th><th>板块</th><th>涨停数</th><th>热度</th><th>研判</th></tr>
+<tr><td>1</td><td>计算机</td><td>12</td><td>🔥🔥</td><td>热点板块，短线机会丰富</td></tr>
+<tr><td>2</td><td>机械设备</td><td>9</td><td>🔥🔥</td><td>热点板块，短线机会丰富</td></tr>
+<tr><td>3</td><td>汽车</td><td>7</td><td>🔥</td><td>活跃板块，可择优参与</td></tr>
+<tr><td>4</td><td>电子</td><td>6</td><td>🔥</td><td>活跃板块，可择优参与</td></tr>
+<tr><td>5</td><td>电力设备</td><td>6</td><td>🔥</td><td>活跃板块，可择优参与</td></tr>
+<tr><td>6</td><td>建筑装饰</td><td>4</td><td>🔥</td><td>活跃板块，可择优参与</td></tr>
+<tr><td>7</td><td>环保</td><td>3</td><td>⚡</td><td>零星活跃，个股行情为主</td></tr>
+<tr><td>8</td><td>基础化工</td><td>3</td><td>⚡</td><td>零星活跃，个股行情为主</td></tr>
+<tr><td>9</td><td>商贸零售</td><td>3</td><td>⚡</td><td>零星活跃，个股行情为主</td></tr>
+<tr><td>10</td><td>房地产</td><td>2</td><td>⚡</td><td>零星活跃，个股行情为主</td></tr>
+</table>
+<h3>2.2 推荐标的行业分布</h3>
+<table>
+<tr><th>行业</th><th>推荐数</th><th>占比</th><th>判断</th></tr>
+<tr><td>电子</td><td>3</td><td>30.0%</td><td>⚠️ 集中度过高</td></tr>
+<tr><td>电力设备</td><td>3</td><td>30.0%</td><td>⚠️ 集中度过高</td></tr>
+<tr><td>轻工制造</td><td>1</td><td>10.0%</td><td>重点关注</td></tr>
+<tr><td>国防军工</td><td>1</td><td>10.0%</td><td>重点关注</td></tr>
+<tr><td>房地产</td><td>1</td><td>10.0%</td><td>重点关注</td></tr>
+<tr><td>社会服务</td><td>1</td><td>10.0%</td><td>重点关注</td></tr>
+</table>
+<h3>2.3 板块轮动分析</h3>
+<div class="ai-dim"><strong>涨停与推荐重合板块</strong>：电力设备、电子（2个）</div>
+<div class="ai-dim">推荐标的与涨停热点高度重合，板块联动性强，短线操作参考板块龙头走势</div>
+<div class="ai-dim"><strong>板块集中度</strong>：TOP3板块涨停占比41%，热点分散但主线清晰</div></div>
+</div><div class="ai-section-wrap"><h2><span class="ai-icon">🔍</span>AI 策略分析 — 个股深度研判</h2><div class="ai-stock-grid"><div class="ai-stock-card">
+<div class="ai-stock-card-header">
+    <span class="ai-rank">#1</span>
+    <span class="ai-name">圣阳股份</span>
+    <span class="ai-code">002580</span>
+    <span class="ai-strategy">B</span>
+</div>
+<div class="ai-stock-card-body"><div class="ai-dim"><span class="ai-dim-label overview">综合研判</span>超跌反弹策略，短期技术性修复需求强烈，评分29分★★★，综合质量优秀，60日低位区(5%)，安全边际较好。</div>
+<div class="ai-dim"><span class="ai-dim-label capital">策略逻辑</span>**B 超跌反弹** 策略逻辑： 60日底部区(5%)，距低2.3% 超跌反弹策略：跌幅-7.94%，振幅9.0%，恐慌性抛售后的技术性修复需求强烈。 低位企稳后反弹概率较高，目标看至前密集成交区。 该股7日内已被推荐1天，属于持续跟踪标的。</div>
+<div class="ai-dim"><span class="ai-dim-label technical">技术面分析</span>**技术面**：
+- 60日区间：底部区(5%)，距低2.3%，安全边际高
+- 均线：跌破MA5，MA5↑MA10
+- MACD：零轴下金叉（DIF=-0.221）→ 底部反弹信号
+- KDJ：K=41.1 D=49.4 J=24.4 → 空头收敛
+- BOLL：上16.05 中15.21 下14.38 → 下轨区间(14%)，偏弱
+- 量价背离：近5日价跌量增，可能是底部放量吸筹信号</div>
+<div class="ai-dim"><span class="ai-dim-label capital">资金面分析</span>**资金面**：
+- 主力净流出 1656万，资金面偏空，注意风险
+- 成交额 9.6亿，换手率 14.4%，流动性良好</div>
+<div class="ai-dim"><span class="ai-dim-label fundamental">基本面分析</span>**基本面速览**：
+- ROE 5.7%（一般），净利润同比 -13.6%（下滑）
+- 行业：电力设备 / 电池</div>
+<div class="ai-dim"><span class="ai-dim-label risk">风险提示</span>**风险提示**：
+- 振幅 9.0%，波动剧烈，止损需严格执行</div>
+<div class="ai-dim"><span class="ai-dim-label suggestion">操作建议</span>**操作建议**：
+- 进场区间：14.08元
+- 止损位：13.59元（3.5%）
+- 止盈位：15.07元（+7.0%）
+- 盈亏比：2.02（良好）
+- 持仓周期：2-5天（超跌反弹，等待修复）
+- 近期公告：无重大公告数据，该股消息敏感度高，关注盘中异动</div>
+</div></div>
+<div class="ai-stock-card">
+<div class="ai-stock-card-header">
+    <span class="ai-rank">#2</span>
+    <span class="ai-name">华亚智能</span>
+    <span class="ai-code">003043</span>
+    <span class="ai-strategy">B</span>
+</div>
+<div class="ai-stock-card-body"><div class="ai-dim"><span class="ai-dim-label overview">综合研判</span>超跌反弹策略，短期技术性修复需求强烈，评分30分★★★，综合质量优秀，60日中位区(44%)，位置适中。</div>
+<div class="ai-dim"><span class="ai-dim-label capital">策略逻辑</span>**B 超跌反弹** 策略逻辑： 60日低位区(44%)，距低33.3% 超跌反弹策略：跌幅-3.81%，振幅5.6%，恐慌性抛售后的技术性修复需求强烈。 低位企稳后反弹概率较高，目标看至前密集成交区。 该股7日内已被推荐1天，属于持续跟踪标的。</div>
+<div class="ai-dim"><span class="ai-dim-label technical">技术面分析</span>**技术面**：
+- 60日区间：低位区(44%)，距低33.3%，支撑较强
+- 均线：跌破MA5，站上MA10，MA5↑MA10，站上MA20
+- MACD：零轴上多头（DIF=0.892）→ 动能充足
+- KDJ：K=68.4 D=63.6 J=78.2 → 多头发散
+- BOLL：上49.38 中44.04 下38.69 → 上轨区间(74%)，偏强</div>
+<div class="ai-dim"><span class="ai-dim-label capital">资金面分析</span>**资金面**：
+- 主力净流出 555万，资金面偏空，注意风险
+- 成交额 7.5亿，换手率 16.1%，流动性良好</div>
+<div class="ai-dim"><span class="ai-dim-label fundamental">基本面分析</span>**基本面速览**：
+- ROE 4.0%（偏低），净利润同比 +55.0%（高增长）
+- 行业：电子 / 通用设备</div>
+<div class="ai-dim"><span class="ai-dim-label risk">风险提示</span>**风险提示**：
+- 短期风险可控，关注大盘系统性风险</div>
+<div class="ai-dim"><span class="ai-dim-label suggestion">操作建议</span>**操作建议**：
+- 进场区间：47.37元
+- 止损位：45.71元（3.5%）
+- 止盈位：50.69元（+7.0%）
+- 盈亏比：2.00（良好）
+- 持仓周期：2-5天（超跌反弹，等待修复）
+- 近期公告：12-04 关于对全资子公司增资的公告</div>
+</div></div>
+<div class="ai-stock-card">
+<div class="ai-stock-card-header">
+    <span class="ai-rank">#3</span>
+    <span class="ai-name">蔚蓝锂芯</span>
+    <span class="ai-code">002245</span>
+    <span class="ai-strategy">B</span>
+</div>
+<div class="ai-stock-card-body"><div class="ai-dim"><span class="ai-dim-label overview">综合研判</span>超跌反弹策略，短期技术性修复需求强烈，评分29分★★★，综合质量优秀，60日低位区(17%)，安全边际较好。</div>
+<div class="ai-dim"><span class="ai-dim-label capital">策略逻辑</span>**B 超跌反弹** 策略逻辑： 60日底部区(17%)，距低15.5% 超跌反弹策略：跌幅-6.82%，振幅9.4%，恐慌性抛售后的技术性修复需求强烈。 低位企稳后反弹概率较高，目标看至前密集成交区。 该股7日内已被推荐1天，属于持续跟踪标的。</div>
+<div class="ai-dim"><span class="ai-dim-label technical">技术面分析</span>**技术面**：
+- 60日区间：底部区(17%)，距低15.5%，安全边际高
+- 均线：跌破MA5，MA5↑MA10，站上MA20
+- MACD：零轴上多头（DIF=0.015）→ 动能充足
+- KDJ：K=59.6 D=67.0 J=44.9 → 空头收敛
+- BOLL：上11.09 中10.39 下9.68 → 上轨区间(19%)，偏强</div>
+<div class="ai-dim"><span class="ai-dim-label capital">资金面分析</span>**资金面**：
+- 主力净流出 4922万，资金面偏空，注意风险
+- 成交额 24.1亿，换手率 14.1%，流动性良好</div>
+<div class="ai-dim"><span class="ai-dim-label fundamental">基本面分析</span>**基本面速览**：
+- ROE 10.6%（一般），净利润同比 +64.8%（高增长）
+- 行业：电力设备 / 电池</div>
+<div class="ai-dim"><span class="ai-dim-label risk">风险提示</span>**风险提示**：
+- 振幅 9.4%，波动剧烈，止损需严格执行</div>
+<div class="ai-dim"><span class="ai-dim-label suggestion">操作建议</span>**操作建议**：
+- 进场区间：10.22元
+- 止损位：9.86元（3.5%）
+- 止盈位：10.94元（+7.0%）
+- 盈亏比：2.00（良好）
+- 持仓周期：2-5天（超跌反弹，等待修复）
+- 近期公告：12-23 关于首次回购公司股份的公告；12-22 回购股份报告书；12-22 关于回购股份事项前十名股东和前十名无限售条件股东持股情况的公…</div>
+</div></div>
+<div class="ai-stock-card">
+<div class="ai-stock-card-header">
+    <span class="ai-rank">#4</span>
+    <span class="ai-name">百亚股份</span>
+    <span class="ai-code">003006</span>
+    <span class="ai-strategy">B</span>
+</div>
+<div class="ai-stock-card-body"><div class="ai-dim"><span class="ai-dim-label overview">综合研判</span>超跌反弹策略，短期技术性修复需求强烈，评分30分★★★，综合质量优秀，60日低位区(11%)，安全边际较好。</div>
+<div class="ai-dim"><span class="ai-dim-label capital">策略逻辑</span>**B 超跌反弹** 策略逻辑： 60日底部区(11%)，距低4.6% 超跌反弹策略：跌幅-8.29%，振幅11.1%，恐慌性抛售后的技术性修复需求强烈。 低位企稳后反弹概率较高，目标看至前密集成交区。 该股7日内已被推荐1天，属于持续跟踪标的。</div>
+<div class="ai-dim"><span class="ai-dim-label technical">技术面分析</span>**技术面**：
+- 60日区间：底部区(11%)，距低4.6%，安全边际高
+- 均线：跌破MA5，MA5↑MA10
+- MACD：零轴下金叉（DIF=-0.477）→ 底部反弹信号
+- KDJ：K=47.7 D=45.3 J=52.5 → 多头发散
+- BOLL：上20.22 中19.04 下17.85 → 下轨区间(52%)，偏弱
+- 量价背离：近5日价跌量增，可能是底部放量吸筹信号</div>
+<div class="ai-dim"><span class="ai-dim-label capital">资金面分析</span>**资金面**：
+- 主力净流出 2880万，资金面偏空，注意风险
+- 成交额 11.6亿，换手率 14.5%，流动性良好</div>
+<div class="ai-dim"><span class="ai-dim-label fundamental">基本面分析</span>**基本面速览**：
+- ROE 9.7%（一般），净利润同比 -43.9%（下滑）
+- 行业：轻工制造 / 美容护理</div>
+<div class="ai-dim"><span class="ai-dim-label risk">风险提示</span>**风险提示**：
+- 振幅 11.1%，波动剧烈，止损需严格执行</div>
+<div class="ai-dim"><span class="ai-dim-label suggestion">操作建议</span>**操作建议**：
+- 进场区间：17.92元
+- 止损位：17.29元（3.5%）
+- 止盈位：19.17元（+7.0%）
+- 盈亏比：1.98（良好）
+- 持仓周期：2-5天（超跌反弹，等待修复）
+- 近期公告：12-02 关于回购股份的进展公告；11-03 关于回购股份的进展公告</div>
+</div></div>
+<div class="ai-stock-card">
+<div class="ai-stock-card-header">
+    <span class="ai-rank">#5</span>
+    <span class="ai-name">丰元股份</span>
+    <span class="ai-code">002805</span>
+    <span class="ai-strategy">B</span>
+</div>
+<div class="ai-stock-card-body"><div class="ai-dim"><span class="ai-dim-label overview">综合研判</span>超跌反弹策略，短期技术性修复需求强烈，评分26分★★★，综合质量优秀，60日低位区(15%)，安全边际较好。</div>
+<div class="ai-dim"><span class="ai-dim-label capital">策略逻辑</span>**B 超跌反弹** 策略逻辑： 60日底部区(15%)，距低15.3% 超跌反弹策略：跌幅-7.77%，振幅9.9%，恐慌性抛售后的技术性修复需求强烈。 低位企稳后反弹概率较高，目标看至前密集成交区。 该股7日内已被推荐1天，属于持续跟踪标的。</div>
+<div class="ai-dim"><span class="ai-dim-label technical">技术面分析</span>**技术面**：
+- 60日区间：底部区(15%)，距低15.3%，安全边际高
+- 均线：跌破MA5
+- MACD：零轴下金叉（DIF=-0.043）→ 底部反弹信号
+- KDJ：K=43.1 D=52.3 J=24.6 → 空头收敛
+- BOLL：上13.38 中12.57 下11.77 → 下轨区间(58%)，偏弱
+- 量价背离：近5日价跌量增，可能是底部放量吸筹信号</div>
+<div class="ai-dim"><span class="ai-dim-label capital">资金面分析</span>**资金面**：
+- 主力净流出 782万，资金面偏空，注意风险
+- 成交额 3.4亿，换手率 9.8%，流动性良好</div>
+<div class="ai-dim"><span class="ai-dim-label fundamental">基本面分析</span>**基本面速览**：
+- ROE 17.4%（优秀），净利润同比 +143.6%（高增长）
+- 行业：电子 / 电池</div>
+<div class="ai-dim"><span class="ai-dim-label risk">风险提示</span>**风险提示**：
+- 振幅 9.9%，波动剧烈，止损需严格执行</div>
+<div class="ai-dim"><span class="ai-dim-label suggestion">操作建议</span>**操作建议**：
+- 进场区间：11.87元
+- 止损位：11.45元（3.5%）
+- 止盈位：12.70元（+7.0%）
+- 盈亏比：1.98（良好）
+- 持仓周期：2-5天（超跌反弹，等待修复）
+- 近期公告：无重大公告数据，该股消息敏感度高，关注盘中异动</div>
+</div></div>
+<div class="ai-stock-card">
+<div class="ai-stock-card-header">
+    <span class="ai-rank">#6</span>
+    <span class="ai-name">张江高科</span>
+    <span class="ai-code">600895</span>
+    <span class="ai-strategy">H</span>
+</div>
+<div class="ai-stock-card-body"><div class="ai-dim"><span class="ai-dim-label overview">综合研判</span>地量见底策略，技术形态完整，评分23分★★★，综合质量优秀，60日中位区(67%)，位置适中。</div>
+<div class="ai-dim"><span class="ai-dim-label capital">策略逻辑</span>**H 地量见底** 策略逻辑： 60日中位区(67%)，距高10.5%距低27.5% 地量见底策略：经过充分调整后成交量极度萎缩，空方力量已耗尽，反弹一触即发。 该股7日内已被推荐1天，属于持续跟踪标的。</div>
+<div class="ai-dim"><span class="ai-dim-label technical">技术面分析</span>**技术面**：
+- 60日区间：中位区(67%)，距高10.5%距低27.5%
+- 均线：跌破MA5，站上MA10，MA5↑MA10
+- MACD：空头排列（DIF=0.568），等待金叉确认
+- KDJ：K=49.6 D=49.3 J=50.3 → 多头发散
+- BOLL：上30.96 中28.63 下26.30 → 下轨区间(91%)，偏弱</div>
+<div class="ai-dim"><span class="ai-dim-label capital">资金面分析</span>**资金面**：
+- 主力净流出 50万，资金面偏空，注意风险
+- 成交额 12.2亿，换手率 2.8%，流动性良好</div>
+<div class="ai-dim"><span class="ai-dim-label fundamental">基本面分析</span>**基本面速览**：
+- ROE 3.5%（偏低），净利润同比 -20.0%（下滑）
+- 行业：房地产 / 房地产</div>
+<div class="ai-dim"><span class="ai-dim-label risk">风险提示</span>**风险提示**：
+- 短期风险可控，关注大盘系统性风险</div>
+<div class="ai-dim"><span class="ai-dim-label suggestion">操作建议</span>**操作建议**：
+- 进场区间：27.84元
+- 止损位：26.95元（3.2%）
+- 止盈位：29.51元（+6.0%）
+- 盈亏比：1.88（良好）
+- 持仓周期：2-5天（超跌反弹，等待修复）
+- 近期公告：无重大公告数据，该股消息敏感度高，关注盘中异动</div>
+</div></div>
+<div class="ai-stock-card">
+<div class="ai-stock-card-header">
+    <span class="ai-rank">#7</span>
+    <span class="ai-name">智度股份</span>
+    <span class="ai-code">000676</span>
+    <span class="ai-strategy">H</span>
+</div>
+<div class="ai-stock-card-body"><div class="ai-dim"><span class="ai-dim-label overview">综合研判</span>地量见底策略，技术形态完整，评分20分★★★，综合质量优秀，60日中位区(53%)，位置适中。</div>
+<div class="ai-dim"><span class="ai-dim-label capital">策略逻辑</span>**H 地量见底** 策略逻辑： 60日中位区(53%)，距高12.7%距低16.6% 地量见底策略：经过充分调整后成交量极度萎缩，空方力量已耗尽，反弹一触即发。 该股7日内已被推荐1天，属于持续跟踪标的。</div>
+<div class="ai-dim"><span class="ai-dim-label technical">技术面分析</span>**技术面**：
+- 60日区间：中位区(53%)，距高12.7%距低16.6%
+- 均线：跌破MA5
+- MACD：空头排列（DIF=0.055），等待金叉确认
+- KDJ：K=39.3 D=56.8 J=4.2 → 空头收敛
+- BOLL：上7.13 中6.57 下6.00 → 下轨区间(79%)，偏弱</div>
+<div class="ai-dim"><span class="ai-dim-label capital">资金面分析</span>**资金面**：
+- 主力资金数据不可得，需结合盘口观察
+- 成交额 2.9亿，换手率 3.6%，流动性一般</div>
+<div class="ai-dim"><span class="ai-dim-label fundamental">基本面分析</span>**基本面速览**：
+- ROE 5.6%（一般），净利润同比 +102.5%（高增长）
+- 行业：社会服务 / 互联网服务</div>
+<div class="ai-dim"><span class="ai-dim-label risk">风险提示</span>**风险提示**：
+- 短期风险可控，关注大盘系统性风险</div>
+<div class="ai-dim"><span class="ai-dim-label suggestion">操作建议</span>**操作建议**：
+- 进场区间：6.41元
+- 止损位：6.20元（3.3%）
+- 止盈位：6.79元（+5.9%）
+- 盈亏比：1.81（良好）
+- 持仓周期：2-5天（超跌反弹，等待修复）
+- 近期公告：无重大公告数据，关注后续披露</div>
+</div></div>
+<div class="ai-stock-card">
+<div class="ai-stock-card-header">
+    <span class="ai-rank">#8</span>
+    <span class="ai-name">智微智能</span>
+    <span class="ai-code">001339</span>
+    <span class="ai-strategy">D</span>
+</div>
+<div class="ai-stock-card-body"><div class="ai-dim"><span class="ai-dim-label overview">综合研判</span>回调企稳策略，低吸机会，盈亏比1.72，评分32分★★★，综合质量优秀，60日中位区(65%)，位置适中。</div>
+<div class="ai-dim"><span class="ai-dim-label capital">策略逻辑</span>**D 回调企稳** 策略逻辑： 60日中位区(65%)，距高13.2%距低33.0% 回调企稳策略：涨幅+5.03%，振幅9.1%，回调幅度适中，量能配合良好，低吸买点。 该股7日内已被推荐1天，属于持续跟踪标的。</div>
+<div class="ai-dim"><span class="ai-dim-label technical">技术面分析</span>**技术面**：
+- 60日区间：中位区(65%)，距高13.2%距低33.0%
+- 均线：站上MA5，站上MA10，MA5↑MA10，站上MA20
+- MACD：零轴上多头（DIF=0.928）→ 动能充足
+- KDJ：K=72.8 D=63.5 J=91.6 → 多头发散
+- BOLL：上64.25 中59.31 下54.36 → 突破上轨，超强走势
+- ⚠️ 距20日高仅2.5%，突破需放量确认
+- 量价：放量上涨（量比1.9），量价关系健康</div>
+<div class="ai-dim"><span class="ai-dim-label capital">资金面分析</span>**资金面**：
+- 主力净流入 2495万，资金小幅流入，关注后续变化
+- 成交额 16.5亿，换手率 16.1%，流动性良好</div>
+<div class="ai-dim"><span class="ai-dim-label fundamental">基本面分析</span>**基本面速览**：
+- ROE 25.5%（优秀），净利润同比 +417.2%（高增长）
+- 行业：电子 / 计算机设备</div>
+<div class="ai-dim"><span class="ai-dim-label risk">风险提示</span>**风险提示**：
+- 振幅 9.1%，波动剧烈，止损需严格执行
+- 接近前高压力位，突破失败可能导致回调</div>
+<div class="ai-dim"><span class="ai-dim-label suggestion">操作建议</span>**操作建议**：
+- 进场区间：62.70元
+- 止损位：60.51元（3.5%）
+- 止盈位：66.46元（+6.0%）
+- 盈亏比：1.72（良好）
+- 持仓周期：3-5天（低吸埋伏，耐心持有）
+- 近期公告：无重大公告数据，该股消息敏感度高，关注盘中异动</div>
+</div></div>
+<div class="ai-stock-card">
+<div class="ai-stock-card-header">
+    <span class="ai-rank">#9</span>
+    <span class="ai-name">拓邦股份</span>
+    <span class="ai-code">002139</span>
+    <span class="ai-strategy">D</span>
+</div>
+<div class="ai-stock-card-body"><div class="ai-dim"><span class="ai-dim-label overview">综合研判</span>回调企稳策略，低吸机会，盈亏比1.70，评分32分★★★，综合质量优秀，60日高位区(99%)，注意高位追涨风险。</div>
+<div class="ai-dim"><span class="ai-dim-label capital">策略逻辑</span>**D 回调企稳** 策略逻辑： 60日高位区(99%)，距高0.5% 回调企稳策略：涨幅+4.59%，振幅7.2%，回调幅度适中，量能配合良好，低吸买点。 该股7日内已被推荐1天，属于持续跟踪标的。</div>
+<div class="ai-dim"><span class="ai-dim-label technical">技术面分析</span>**技术面**：
+- 60日区间：高位区(99%)，距高0.5%，⚠️ 接近前高注意压力
+- 均线：站上MA5，站上MA10，MA5↑MA10，站上MA20
+- MACD：零轴上多头（DIF=0.809）→ 动能充足
+- KDJ：K=87.3 D=84.8 J=92.1 → 超买区
+- BOLL：上13.11 中10.64 下8.16 → 上轨区间(95%)，偏强
+- ⚠️ 量价背离：近5日价涨量缩，上涨动能减弱，注意回调风险
+- ⚠️ 距20日高仅0.5%，突破需放量确认</div>
+<div class="ai-dim"><span class="ai-dim-label capital">资金面分析</span>**资金面**：
+- 主力净流入 1275万，资金小幅流入，关注后续变化
+- 成交额 12.7亿，换手率 9.4%，流动性良好</div>
+<div class="ai-dim"><span class="ai-dim-label fundamental">基本面分析</span>**基本面速览**：
+- ROE 2.8%（偏低），净利润同比 -52.9%（下滑）
+- 行业：电力设备 / 消费电子</div>
+<div class="ai-dim"><span class="ai-dim-label risk">风险提示</span>**风险提示**：
+- 接近前高压力位，突破失败可能导致回调</div>
+<div class="ai-dim"><span class="ai-dim-label suggestion">操作建议</span>**操作建议**：
+- 进场区间：12.57元
+- 止损位：12.13元（3.5%）
+- 止盈位：13.32元（+6.0%）
+- 盈亏比：1.70（良好）
+- 持仓周期：3-5天（低吸埋伏，耐心持有）
+- 近期公告：无重大公告数据，关注后续披露</div>
+</div></div>
+<div class="ai-stock-card">
+<div class="ai-stock-card-header">
+    <span class="ai-rank">#10</span>
+    <span style="color:#fbbf24;font-size:1.3rem;margin-right:4px">👑</span><span class="ai-name">航发科技</span>
+    <span class="ai-code">600391</span>
+    <span class="ai-strategy">E</span>
+</div>
+<div class="ai-stock-card-body"><div class="ai-dim"><span class="ai-dim-label overview">综合研判</span>资金埋伏策略，主力底部建仓，安全边际较高，评分27分★★★，综合质量优秀，60日中位区(53%)，位置适中。</div>
+<div class="ai-dim"><span class="ai-dim-label capital">策略逻辑</span>**E 资金埋伏** 策略逻辑： 60日中位区(53%)，距高23.0%距低35.0% 资金埋伏策略：主力底部建仓痕迹明显，当前处于主力成本区附近，安全边际较高。 该股7日内已被推荐1天，属于持续跟踪标的。</div>
+<div class="ai-dim"><span class="ai-dim-label technical">技术面分析</span>**技术面**：
+- 60日区间：中位区(53%)，距高23.0%距低35.0%
+- 均线：站上MA5，站上MA10，MA5↑MA10，站上MA20
+- MACD：零轴上多头（DIF=0.320）→ 动能充足
+- KDJ：K=70.2 D=64.4 J=81.9 → 多头发散
+- BOLL：上37.91 中34.88 下31.85 → 突破上轨，超强走势
+- ⚠️ 距20日高仅2.6%，突破需放量确认</div>
+<div class="ai-dim"><span class="ai-dim-label capital">资金面分析</span>**资金面**：
+- 主力净流入 24万，资金小幅流入，关注后续变化
+- 成交额 5.8亿，换手率 4.7%，流动性良好</div>
+<div class="ai-dim"><span class="ai-dim-label fundamental">基本面分析</span>**基本面速览**：
+- ROE 1.6%（偏低），净利润同比 -3.0%（下滑）
+- 行业：国防军工 / 航天航空</div>
+<div class="ai-dim"><span class="ai-dim-label risk">风险提示</span>**风险提示**：
+- 接近前高压力位，突破失败可能导致回调</div>
+<div class="ai-dim"><span class="ai-dim-label suggestion">操作建议</span>**操作建议**：
+- 进场区间：37.02元
+- 止损位：35.84元（3.2%）
+- 止盈位：38.87元（+5.0%）
+- 盈亏比：1.57（良好）
+- 持仓周期：3-5天（低吸埋伏，耐心持有）
+- 近期公告：无重大公告数据，该股消息敏感度高，关注盘中异动</div>
+</div></div>
+</div></div>
+</div>
+<section><h2 style="display:flex;align-items:center;gap:.5rem">📊 历史回测 <span style="font-size:.7rem;color:#94a3b8;font-weight:400">最近保留期(≥4周) | 最大持仓10交易日</span></h2>
+<div class="metrics-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.2rem"><div class="metric-card-bt"><div class="metric-label-bt">总交易</div><div class="metric-value-bt">17笔</div></div><div class="metric-card-bt"><div class="metric-label-bt">胜率</div><div class="metric-value-bt loss">15.4%</div></div><div class="metric-card-bt"><div class="metric-label-bt">平均收益</div><div class="metric-value-bt loss">-1.82%</div></div><div class="metric-card-bt"><div class="metric-label-bt">盈亏比</div><div class="metric-value-bt">0.20</div></div><div class="metric-card-bt"><div class="metric-label-bt">夏普</div><div class="metric-value-bt loss">-0.62</div></div><div class="metric-card-bt"><div class="metric-label-bt">最大回撤</div><div class="metric-value-bt loss">23.07%</div></div><div class="metric-card-bt"><div class="metric-label-bt">平均盈利</div><div class="metric-value-bt win">+3.04%</div></div><div class="metric-card-bt"><div class="metric-label-bt">平均亏损</div><div class="metric-value-bt loss">-2.71%</div></div><div class="metric-card-bt"><div class="metric-label-bt">平均持仓</div><div class="metric-value-bt">2.0天</div></div></div><table><thead><tr><th>策略</th><th>笔数</th><th>胜率</th><th>均收</th><th>盈亏比</th><th>夏普</th></tr></thead><tbody><tr><td><span class="badge strat_a">A</span> 动量延续</td><td>3</td><td class="loss">0.0%</td><td class="loss">-2.68%</td><td>0.00</td><td class="loss">-1.15</td></tr><tr><td><span class="badge strat_l">L</span> 黄金坑</td><td>3</td><td class="loss">33.3%</td><td class="loss">-0.67%</td><td>0.75</td><td class="loss">-0.12</td></tr><tr><td><span class="badge strat_b">B</span> 超跌反弹</td><td>3</td><td class="loss">0.0%</td><td class="loss">-2.34%</td><td>0.00</td><td class="loss">-1.15</td></tr><tr><td><span class="badge strat_d">D</span> 回调企稳</td><td>5</td><td class="loss">0.0%</td><td class="loss">-1.75%</td><td>0.00</td><td class="loss">-0.71</td></tr><tr><td><span class="badge strat_h">H</span> 地量见底</td><td>1</td><td class="win">100.0%</td><td class="win">+0.06%</td><td>0.00</td><td class="win">0.00</td></tr><tr><td><span class="badge strat_e">E</span> 资金埋伏</td><td>2</td><td class="loss">0.0%</td><td class="loss">-3.21%</td><td>0.00</td><td class="win">0.00</td></tr></tbody></table><div style="text-align:center;margin-top:1.2rem;padding-top:.8rem;border-top:1px solid #334155"><a href="回测报告.html" target="_blank" style="display:inline-block;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;padding:.6rem 1.8rem;border-radius:8px;font-weight:700;font-size:.82rem;text-decoration:none">📋 查看完整回测报告（含交易明细） →</a> <a href="https://lc132.github.io/lv/backtest/" target="_blank" style="display:inline-block;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;padding:.6rem 1.8rem;border-radius:8px;font-weight:700;font-size:.82rem;text-decoration:none;margin-left:.6rem">🌐 GitHub Pages 在线版</a></div>
+</section>
+<div class="footer"><p>版本: v6.33.10 | 生成时间: 2026-12-30</p><p class="disclaimer">⚠️ 免责声明：本报告仅供研究参考，不构成任何投资建议。投资有风险，入市需谨慎。</p></div></body></html>
